@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up for DigiSnap</title>
+        <link rel="icon" type="img/png" href="../photos/logo.png">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+            font-size: 1.2rem;
+        }
+        body{
+            background-color: #f0f2f5;
+        }
+        .head{
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 20px;
+            color: #0866ff;
+        }
+        .container{
+            height:auto;
+            width:350px;
+            margin: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0px 0px 5px black;
+            text-align: center;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        hr{
+            margin-top: 10px;
+        }
+        .name,.dob,.email,.password{
+            width:43%;
+            height:40px;
+            margin-right: 10px;
+            padding-left: 10px;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .dob,.email,.password{
+            width:90%
+        }
+        .gen{
+            border: 1px solid black;
+            width:28%;
+            display: inline-block;
+            height:30px;
+            align-content: center;
+            border-radius: 5px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            margin-top: 5px;
+        }
+        .gen label{
+            font-size: 0.9rem;
+        }
+        .gender{
+            margin-left: 10px;
+        }
+        p{
+            color: grey;
+        }
+        .detail{
+            font-size: 0.9rem;
+            text-align: left;
+            margin-left: 5%;
+        }
+        .info{
+            width: 90%;
+            font-size: 0.7rem;
+            text-align: left;
+            margin-left: 5%;
+            margin-bottom: 10px;
+        }
+        .submit{
+            background-color: #00a400;
+            border:none;
+            border-radius: 5px;
+            padding:5px 20px;
+            font-weight: bolder;
+            color: white;
+            width:40%;
+            margin-bottom: 20px;
+        }
+        .login{
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <h1 class="head">DigiSnap</h1>
+    <div class="container">
+        <h2>Create a new account</h2>
+        <p>Its quick and easy</p> <hr>
+        <input class="name fname" type="text" placeholder="First name">
+        <input class="name lname" type="text" placeholder="Last name">
+        <p class="detail">Date of birth</p>
+        <input class="dob" type="date">
+        <p class="detail">Gender</p>
+        <div class="gen"><label for="">Male</label><input type="radio" class="gender" name="gender" value="male"></div>
+        <div class="gen"><label for="">Female</label><input type="radio" class="gender" name="gender" value="female"></div>
+        <div class="gen"><label for="">Custom</label><input type="radio" class="gender" name="gender" value="custom"></div>
+        <input class="email" type="email" placeholder="Email address">
+        <input class="password" type="password" placeholder=" Password">
+        <p class="info">People who use our service may have uploaded your contact information to DigiSnap.</p>
+        <p class="info">By clicking Sign Up, you agree to our Terms, Privacy Policy and Cookies Policy. You may receive SMS notifications from us and can opt out at any time.</p>
+        <button class="submit">Sign Up</button> <br>
+        <a class="login" href="./login.html">Already have an Account ?</a>
+    </div>
+    <script>
+        let fname=document.querySelector(".fname")
+        let lname=document.querySelector(".lname")
+        let dob=document.querySelector(".dob")
+        let email=document.querySelector(".email")
+        let male=document.querySelector(".gender")
+        let female=document.querySelector(".gender")
+        let custom=document.querySelector(".gender")
+        let password=document.querySelector(".password")
+        let submit=document.querySelector(".submit")
+        let store=(localStorage.getItem("storage"))? JSON.parse(localStorage.getItem("storage")) :[];
+        submit.addEventListener("click",()=>{
+            let gender=(male.checked)? "male": (female.checked)? "female":(custom.checked)? "custom": false;
+            if(fname.value=="" || lname.value=="" || dob.value=="" || email.value=="" || password.value=="")
+            {
+                alert("First enter full details")
+            }
+             else if(store.find((ele)=>{ return ele.email==email.value}))
+             {
+                 alert("Email already exist")
+             }
+            else{
+                let user={
+                    fname:fname.value,
+                    lname:lname.value,
+                    email:email.value,
+                    password:password.value
+                }
+                console.log(gender)
+                store.push(user);
+                localStorage.setItem("storage",JSON.stringify(store))
+                 window.open("./login.html","_blank")
+            }
+        })
+    </script>
+</body>
+</html>

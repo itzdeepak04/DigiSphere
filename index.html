@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up • DigiSphere</title>
+    <link rel="icon" type="img/png"  href="./photos/logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        *{
+            margin-left: 0px;
+            box-sizing: border-box;
+            color: white;
+            font-size: 1rem;
+        }
+        body{
+            background-color: black;
+        }
+        .container{
+            height:auto;
+            width:350px;
+            border: 1px solid grey;
+            margin: auto;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            text-align: center;
+            
+        }
+        img{
+            height:70px;
+            width: 60%;
+        }
+        .head{
+            width:80%;
+            margin-left: 10%;
+            font-size: 1.19rem;
+            color: grey;
+        }
+        .digisnap,.signup{
+            height: 35px;
+            width: 80%;
+            border: none;
+            border-radius: 7px;
+            background-color: #4a5df9;
+            cursor: pointer;
+        }
+        input{
+            width:80%;
+            height:40px;
+            margin-top: 10px;
+            border: 1px groove grey;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            padding-left: 5px;
+            background-color: rgb(37, 37, 37);
+        }
+        .info{
+            font-size: 0.9rem;
+            width: 80%;
+            margin-left: 10%;
+            color: grey;
+        }
+        a{
+            text-decoration: none;
+            color:#4a5df9;
+        }
+        .login{
+            height:auto;
+            width:350px;
+            border: 1px solid grey;
+            margin: auto;
+            margin-top: 5px;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+        .space{
+            margin-top: 7px;
+            margin-bottom: 7px;
+        }
+        i{
+            margin-right: 5px;
+        }
+        .size{
+            font-size: 1rem;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="./photos/text logo.png" alt="">
+        <div class="head space">Sign up to see photos and videos from your friends.</div>
+        <button class="digisnap"><i class="bi bi-clipboard2-heart-fill"></i><b>Log in with DigiSnap</b></button>
+        <div class="space" style="font-size: 0.8rem;">-----------------------OR-----------------------</div>
+        <input class="emob" type="text" placeholder="Mobile Number or Email">
+        <input class="password" type="password" placeholder="Password">
+        <input class="name" type="text" placeholder="Full Name">
+        <input class="username" type="text" placeholder="Username">
+        <p class="info">People who use our service may have uploaded your contact information to Instagram. <a href="#">Learn More</a></p>
+        <p class="info">By signing up, you agree to our <a href="#">Terms</a> , <a href="#">Privacy Policy</a> and <a href="#">Cookies Policy</a> .</p>
+        <button class="signup" style="font-weight: bold;">Sign up</button>
+    </div>
+    <div class="login">
+        <div class="size">Have an Account?</div>
+        <a class="size" href="./pages/login.html">Log in</a>
+    </div>
+
+
+
+    <script>
+        let emob=document.querySelector(".emob");
+        let password=document.querySelector(".password");
+        let name=document.querySelector(".name");
+        let username=document.querySelector(".username");
+        let signup=document.querySelector(".signup");
+        let digisnap=document.querySelector(".digisnap");
+        let container= JSON.parse(localStorage.getItem("InstaSignup")) ||[];
+        // console.log(container);
+        signup.addEventListener("click",()=>{
+            if(emob.value=="" || password.value=="" || name.value=="" || username.value=="")
+            {
+                alert("First Enter full details")
+            }
+             else if(container.find(ele=>ele.emob==emob.value))
+             {
+                (emob.value.includes("@"))? alert("Email already exist") : alert("Phone number already exist")
+             }
+             else
+            {
+                let user={
+                        emob:emob.value,
+                        password:password.value,
+                        name:name.value,
+                        username:username.value
+            }
+            container.push(user);
+            localStorage.setItem("InstaSignup",JSON.stringify(container));
+            window.open("./pages/login.html","_blank");
+            }
+        })
+        digisnap.addEventListener("click",()=>{
+            window.open("./dsnap/login.html","_blank")
+        })
+    </script>
+</body>
+</html>

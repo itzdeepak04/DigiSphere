@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Forgotten Password | DigiSnap</title>
+        <link rel="icon" type="img/png" href="../photos/logo.png">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+        }
+        .nav{
+            height:45px;
+            width:100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            position: relative;
+        }
+        .logo{
+            margin-left: 30px;
+            color: #0866ff;
+        }
+        .loginfo{
+            height: inherit;
+            width:45%;
+            position: absolute;
+            right:10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            align-content: center;
+        }
+        .email,.password{
+            height:30px;
+            width:28%;
+            border: 1px solid grey;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+        .login{
+            background-color: #1b74e4;
+            color: white;
+            font-weight: bolder;
+            border: none;
+            border-radius: 5px;
+        }
+        a{
+            text-decoration: none;
+            color: #1b74e4;
+            align-content: center;
+        }
+        .container{
+            height:auto;
+            width:100%;
+            background-color: #e9ebee;
+            padding-top: 65px;
+            padding-bottom: 65px;
+        }
+        .info{
+            height:auto;
+            width:350px;
+            background-color: white;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 5px  black;
+            padding-top: 15px;
+            padding-bottom: 45px;
+        }
+        hr{
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        .eaddress{
+            height:35px;
+            width:92%;
+            margin-left: 4%;
+            margin-top: 15px;
+            border: 1px solid grey;
+            border-radius: 5px;
+            padding-left: 10px;
+            
+        }
+        .lbtn{
+            height:30px;
+            width:20%;
+            border: none;
+            border-radius: 5px;
+            font-weight: bolder;
+            float: right;
+            margin-right: 15px;
+        }
+        .cancel{
+            background-color:#e9ebee;
+        }
+        .submit{
+            color: white;
+            background-color: #1877f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <h1 class="logo">DigiSnap</h1>
+        <div class="loginfo">
+            <input class="email" type="email" placeholder="Email add....">
+            <input class="password" type="Password" placeholder="Password">
+            <button class="login">Log in</button>
+            <a href="">Forgotten account?</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="info">
+            <h3 style="margin-left: 4%;">Find Your Account</h3>
+            <hr>
+            <p style="width: 92%; margin-left: 4%;">Please enter your email address or mobile number to search for your account.</p>
+            <input class="eaddress" type="text" placeholder="Enter your Email address">
+            <hr>
+            <button class="lbtn submit">Submit</button>
+            <button class="lbtn cancel">Cancel</button>
+        </div>
+    </div>
+    
+    <script>
+        let email=document.querySelector(".email")
+        let password=document.querySelector(".password")
+        let login=document.querySelector(".login")
+        let eaddress=document.querySelector(".eaddress")
+        let cancel=document.querySelector(".cancel")
+        let submit=document.querySelector(".submit")
+        let store=JSON.parse(localStorage.getItem("storage"));
+        login.addEventListener("click",()=>{
+            let val=store.find(ele=> ele.email==email.value)
+            if(val)
+            {
+                if(val.password==password.value)
+                {
+                    localStorage.setItem("logData",email.value)
+                    window.open("../home.html","_blank");
+                }
+                else
+                {
+                    alert("Password not matching")
+                }
+            }
+            else
+            {
+                alert("Email not matching")
+            }
+        })
+        submit.addEventListener("click",()=>{
+            let res=store.find(ele=> ele.email==eaddress.value);
+            if(res)
+            {
+                
+                // console.log(res);
+                // res.password="depu";
+                // console.log(store);
+                // localStorage.setItem("storage",JSON.stringify(store));
+                // alert("password change successfully")
+                localStorage.setItem("forgotData",eaddress.value)
+
+                 window.open("./newpass.html","_blank")
+                
+            }
+            else{
+                alert("Email not found")
+            }
+        })
+        cancel.addEventListener("click",()=>{
+            window.open("./login.html","_blank");
+        })
+    </script>
+</body>
+</html>

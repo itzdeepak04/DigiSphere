@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New Password | DigiSnap</title>
+        <link rel="icon" type="img/png" href="../photos/logo.png">
+        <style>
+            *{
+                margin: 0px;
+                box-sizing: border-box;
+            }
+            body{
+                background-color: #f0f2f5;
+            }
+            .head{
+            text-align: center;
+            font-size: 3rem;
+            margin-top: 50px;
+            color: #0866ff;
+            }
+            .container{
+            height:auto;
+            width:380px;
+            margin: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0px 0px 5px black;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            }
+            input,.change{
+            width:90%;
+            height:50px;
+            margin-bottom: 15px;
+            border: 1px solid grey;
+            border-radius: 5px;
+            padding-left: 10px;
+            }
+            .change{
+                background-color: #0866ff;
+                height:40px;
+                font-weight: bolder;
+                font-size: 1.5rem;
+                color: white;
+            }
+        </style>
+</head>
+<body>
+    <h1 class="head">DigiSnap</h1>
+    <div class="container">
+        <input type="password" class="newpass" placeholder="New Password">
+    <input type="text" class="confpass" placeholder="Confirm Password">
+    <button class="change">Change</button>
+    </div>
+
+    <script>
+        let newpass=document.querySelector(".newpass")
+        let confpass=document.querySelector(".confpass")
+        let change=document.querySelector(".change");
+        let forgot=localStorage.getItem("forgotData")
+        let store=JSON.parse(localStorage.getItem("storage"));
+        let res= store.find(ele=>ele.email== forgot)
+        console.log(res);
+        change.addEventListener("click",()=>{
+            if(newpass.value==confpass.value)
+        {
+            res.password=confpass.value;
+            localStorage.setItem("storage",JSON.stringify(store));
+            alert("Password changed successfully")
+            window.open("./login.html","_blank")
+            localStorage.removeItem("forgotData")
+        }
+        else
+        {
+            alert("Both the passwords are not matching")
+        }
+        })
+    </script>
+</body>
+</html>

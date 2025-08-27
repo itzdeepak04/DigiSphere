@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New Password • DigiSphere</title>
+    <link rel="icon" type="img/png"  href="../photos/logo.png">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+            color: white;
+        }
+        body{
+            background-color: black;
+        }
+        .container{
+            height:auto;
+            width:380px;
+            border: 1px solid grey;
+            margin: auto;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            text-align: center;
+            margin-top: 100px;
+            
+        }
+         img{
+            height:70px;
+            width: 60%;
+        }
+        input{
+            width:80%;
+            height:40px;
+            margin-top: 10px;
+            border: 1px groove grey;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            padding-left: 5px;
+            background-color: rgb(37, 37, 37);
+        }
+        .change{
+            height: 40px;
+            width: 80%;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a5df9;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="../photos/text logo.png" alt="">
+        <input class="newpass" type="password" placeholder="New Password"> <br>
+        <input class="confpass" type="text" placeholder="Confirm Password">
+        <button class="change" style="font-weight: bold;">Change Password</button>
+    </div>
+    <script>
+        let newpass=document.querySelector(".newpass")
+        let confpass=document.querySelector(".confpass")
+        let change=document.querySelector(".change")
+        let InstaSignup=JSON.parse(localStorage.getItem("InstaSignup"));
+        let resetData=localStorage.getItem("resetData")
+        // console.log(InstaSignup);
+        // console.log(resetData)
+        change.addEventListener("click",()=>{
+            if(newpass.value==confpass.value)
+            {
+                let val=InstaSignup.find(ele => ele.emob==resetData || ele.username==resetData)
+                // console.log(val);
+                val.password=newpass.value;
+                // console.log(val);
+                // console.log(InstaSignup)
+                localStorage.setItem("InstaSignup",JSON.stringify(InstaSignup))
+                localStorage.removeItem("resetData");
+                alert("Password changed successfully");
+                window.open("./login.html","_blank")
+            }
+            else
+            {
+                alert("Passwords are not matching")
+            }
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login • DigiSphere</title>
+    <link rel="icon" type="img/png"  href="../photos/logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        *{
+            margin-left: 0px;
+            box-sizing: border-box;
+            color: white;
+            font-size: 1rem
+        }
+        body{
+            background-color: black;
+        }
+        .container{
+            height:auto;
+            width:350px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            text-align: center;
+            margin: auto;
+            border: 1px solid grey;   
+        }
+        .logo{
+            height:70px;
+            width: 60%;
+        }
+        .login{
+            height: 40px;
+            width: 80%;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a5df9;
+            margin-top: 15px;
+        }
+        .digisnap{
+            color: #4a5df9;
+            margin-bottom: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        input{
+            width:80%;
+            height:40px;
+            margin-top: 10px;
+            border: 1px groove grey;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            padding-left: 5px;
+            background-color: rgb(37, 37, 37);
+        }
+        .info{
+            font-size: 0.7rem;
+            width: 80%;
+            margin-left: 10%;
+            color: grey;
+        }
+        a{
+            text-decoration: none;
+            color:#4a5df9;
+        }
+        .signup{
+            height:auto;
+            width:350px;
+            margin: auto;
+            margin-top: 5px;
+            text-align: center;
+            padding-top: 25px;
+            padding-bottom: 25px;
+            border: 1px solid grey;
+        }
+        .space{
+            margin-top: 7px;
+            margin-bottom: 7px;
+        }
+        i{
+            margin-right: 5px;
+            color:#4a5df9;
+        }
+        .forgot{
+            color: white;
+        }
+        
+    </style>
+</head>
+<body>
+        <div class="container">
+        <img class="logo" src="../photos/text logo.png" alt="">
+        <input class="uemob" type="text" placeholder="Phone number,username or email">
+        <input class="password" type="password" placeholder="Password">
+        <button class="login" style="font-weight: bold;">Log in</button>
+        <p style="font-size: 0.8rem;">-----------------------OR-----------------------</p>
+        <a href="../dsnap/login.html" target="_blank" class="digisnap"><i class="bi bi-clipboard2-heart-fill"></i>Log in with DigiSnap</a> <br>
+        <a class="forgot" href="./reset.html">Forgot password?</a>
+    </div>
+    <div class="signup">
+        <span>Don't have an Account?</span>
+        <a href="../index.html">Sign up</a>
+    </div>
+    
+
+
+    <script>
+        let uemob=document.querySelector(".uemob");
+        let password=document.querySelector(".password");
+        let login=document.querySelector(".login");
+        let loginData;
+        let store=JSON.parse(localStorage.getItem("InstaSignup"));
+        console.log(store);
+
+        login.addEventListener("click",()=>{
+            let val=store.find(ele=>ele.emob == uemob.value || ele.username==uemob.value);
+            if(val)
+            {
+                if(val.password==password.value)
+                {
+                    localStorage.setItem("login",uemob.value)
+                    window.open("./home.html","_blank")
+                }
+                else if(password.value=="")
+                {
+                    alert("Enter your password")
+                }
+                else
+                {
+                    alert("password not matching")
+                }
+            }
+            else if(uemob.value=="")
+            {
+                alert("Entey Email,Phone number or username")
+            }
+            else
+            {
+                alert("Data not found")
+            }
+        })
+    </script>
+</body>
+</html>

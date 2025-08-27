@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password • DigiSphere</title>
+    <link rel="icon" type="img/png"  href="../photos/logo.png">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+            color: white;
+            font-size: 1rem;
+        }
+        body
+        {
+            background-color: black;
+        }
+        nav{
+            height:60px;
+            width: 100%;
+            /* border: 1px solid white; */
+            display: flex;
+            position: relative;
+        }
+        .logo{
+            /* border: 1px solid white; */
+            height:inherit;
+            width:100px;
+            margin-left: 16%;
+        }
+        .instainfo{
+            height:inherit;
+            width:50%;
+            position: absolute;
+            right:0px;
+            padding-left: 10%;
+            align-content: center;
+        }
+        .login{
+            background-color:#4a5df9;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .signup{
+            color:#4a5df9;
+            font-weight: bold;
+        }
+         .container{
+            height:500px;
+            width:380px;
+            border: 1px solid grey;
+            margin: auto;
+            margin-top: 50px;
+            padding-top: 20px;
+            text-align: center; 
+            border-radius: 5px;
+            position: relative;
+        }
+        .space{
+            width:80%;
+            margin-left: 10%;
+            text-align: left;
+            margin-top: 5px;
+            color: grey;
+            
+        }
+        input{
+            width:80%;
+            height:40px;
+            margin-top: 10px;
+            border: 1px groove grey;
+            border-radius: 2px;
+            font-size: 0.9rem;
+            padding-left: 5px;
+            background-color: rgb(37, 37, 37);
+        }
+        .loginlink{
+            height: 40px;
+            width: 80%;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a5df9;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        .lock{
+            height:80px;
+            width:30%;
+            border: 1px solid black;
+        }
+        a{
+            text-decoration: none;
+        }
+        .account{
+            font-size: 0.96rem;
+        }
+        .blogin{
+            background-color: rgb(37, 37, 37);
+            border: none;
+            width: 100%;
+            height:40px;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 0px;
+            left: 0px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img class="logo" src="../photos/text logo.png" alt="">
+        <div class="instainfo">
+            <button class="login"><a href="./login.html">Log in</a></button>
+            <a href="../index.html" class="signup" style="border: none;">Sign up</a>
+        </div>
+    </nav>  <hr style="color: grey;">
+    <div class="container">
+        <img class="lock" src="../photos/lock.png" alt=""> <br>
+        <b style="font-size: 1rem;">Trouble logging in?</b>
+        <p class="space">Enter your email, phone, or username and we'll send you a link to get back into your account.</p>
+        <input class="uemob" type="text" placeholder="Phone number,username or email">
+        <button class="loginlink" style="font-weight: bold;">Change Password</button> <br>
+        <a href="" style="color: #4a5df9;">Can't reset your password?</a>
+        <p style="font-size: 0.8rem; margin: 10px 0px;">-------------------------------OR------------------------------</p>
+        <a class="account" href="../index.html">Create new account</a> <br>
+        <button class="blogin"><a href="./login.html">Back to login</a></button>
+    </div>
+    <script>
+        let uemob=document.querySelector(".uemob");
+        let change=document.querySelector(".loginlink");
+        let InstaSignup=JSON.parse(localStorage.getItem("InstaSignup"));
+        console.log(InstaSignup);
+        change.addEventListener("click",()=>{
+            let val=InstaSignup.find(ele=> ele.emob==uemob.value || ele.username==uemob.value);
+            if(val)
+            {
+                localStorage.setItem("resetData",uemob.value)
+                window.open("./newpass.html","_blank")
+            }
+            else{
+                alert("No data found")
+            }
+
+        })
+
+    </script>
+</body>
+</html>

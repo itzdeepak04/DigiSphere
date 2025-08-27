@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login to for DigiSnap</title>
+        <link rel="icon" type="img/png" href="../photos/logo.png">
+    <link rel="stylesheet" href="../fontawesome-free-6.7.2-web/css/all.css">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        body{
+            background-color: #f0f2f5;
+        }
+        .head{
+            text-align: center;
+            font-size: 3rem;
+            margin-top: 50px;
+            color: #0866ff;
+        }
+        .note{
+            height:40px;
+            width:450px;
+            background-color: white;
+            margin: auto;
+            align-content: center;
+            border: 2px solid #0866ff;
+            border-radius: 5px;
+        }
+        .container{
+            height:auto;
+            width:380px;
+            margin: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0px 0px 5px black;
+            text-align: center;
+            padding-top: 10px;
+            padding-bottom: 20px;
+        }
+        .innerhead{
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        .notice{
+            height:40px;
+            width: 90%;
+            border: 2px solid #f1e596;
+            align-content: center;
+            margin-left: 5%;
+            margin-bottom: 15px;
+            background-color: #fff9d7;
+        }
+        .email,.password,.login{
+            width:90%;
+            height:50px;
+            margin-bottom: 15px;
+            border: 1px solid grey;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+        .login{
+            font-size: 1.3rem;
+            border: none;
+            padding-left: 0px;
+            color: white;
+            background-color: #1877f2;
+        }
+        a{
+            margin-left: 10px;
+            text-decoration: none;
+            color: #1877f2;
+        }
+        i{
+            height: 38px;
+            width: 40px;
+            background-color: #0866ff;
+            align-content: center;
+            padding-left: 17px;
+            margin-right: 10px;
+            border-radius: 2px 0px 0px 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="head">DigiSnap</h1>
+    <div class="note"><i class="fa-solid fa-info"></i>You must log in to continue.</div>
+    <div class="container">
+        <p class="innerhead">Log in to DigiSnap</p>
+        <div class="notice">You must log in to continue.</div>
+        <input class="email" type="email" placeholder="Email address"> <br>
+        <input class="password" type="password" placeholder="Password"> <br>
+        <button class="login">Log in</button>
+        <a href="./forgot.html">Forgotten account?</a>
+        <a href="./signup.html">Sign up for DigiSnap</a>
+    </div>
+    <script>
+        let email=document.querySelector(".email");
+        let password=document.querySelector(".password");
+        let login=document.querySelector(".login");
+        let myval;
+        let signUpData=JSON.parse(localStorage.getItem("storage"));
+        console.log(signUpData);
+        login.addEventListener("click",()=>{
+             myval=signUpData.find((ele)=>{
+                   return ele.email==email.value;
+            })
+            console.log(myval)
+                if(myval){
+                    if(myval.password==password.value)
+                    {
+                        
+                        localStorage.setItem("logData",email.value)
+                         window.location.href="../home.html";
+                    }
+                    else{
+                        alert("Password no matching")
+                    }
+                }
+                else
+                {
+                    alert("Email not matching")
+                }
+            })
+    </script>
+</body>
+</html>

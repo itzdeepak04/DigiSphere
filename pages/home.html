@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.css">
+        <title>Home • Instagram</title>
+    <link rel="icon" type="img/png"  href="../photos/logo.png">
+    <style>
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+            color: white;
+        }
+        .container{
+            height: auto;
+            width: 100%;
+            background-color: black;
+            display: flex;
+            position: relative;
+        }
+        .container1{
+            height: 100vh;
+            width: 15%;
+            border-right: 1px solid white;
+            padding-left:20px ;
+            padding-top: 30px;
+            position: fixed;
+            top: 0px;
+            left: 0px;
+        }
+        .container1>.d1{
+            font-family: 'Billabong',cursive;
+            font-size: 20px;
+            margin-bottom: 30px; 
+        }
+        .container1>a{
+            display: block;
+            font-size: 18px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            margin-bottom: 30px;
+            color: white;
+        }
+        i{
+            margin-right: 10px;
+        }
+        .meta{
+            position: absolute;
+            bottom: 10px;
+        }
+        .more{
+            position: absolute;
+            bottom: 60px;
+        }
+        .container2{
+            padding-left: 10%;
+            display: flex;
+            flex-direction: column;
+            margin-left: 15%;
+            width: 50%;
+        }
+        .container2c1{
+            width: 100%;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-content: center;
+            gap: 20px;
+        }
+        .container2c1>div{
+            height: 80px;
+            width: 80px;
+            border-radius: 100%;
+            background-image: linear-gradient(90deg,rgb(226, 12, 169),orange,yellow);
+            position: relative;
+        }
+        .container2c1>div>a>img{
+            height: 74px;
+            width: 74px;
+            border-radius: 100%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+
+        .container2c2{
+            width: 70%;
+            margin: auto;
+            padding-top: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid grey;
+        }
+        .row{
+            height: 50px;
+            width: 100%;
+            display: flex;
+            padding: 10px;
+            position: relative;
+        }
+        .row>img{
+            height: 30px;
+            width: 30px;
+            border-radius: 100%;
+        }
+        .row>div{
+            padding: 5px;
+        }
+        .row>.hour{
+            color: grey;
+        }
+        
+        .row>.threedot{
+            position: absolute;
+            top: 10px;
+            right: 0px;
+        }
+        .container2c2>img,video{
+            width: 100%;
+            height: 600px;
+            border-radius: 5px;
+        }
+        .container2c2>.icon{
+            height: 50px;
+            align-content: center;
+        }
+        .icon{
+            position: relative;
+        }
+        .icon>i{
+            font-size: 25px;
+            margin-right: 20px;
+        }
+        .icon>.unsave{
+            position: absolute;
+            right: 0px;
+        }
+        .container2c2>div{
+            color: grey;
+        }
+        .container3{
+            width:35%;
+            padding-top: 40px;
+            padding-left: 80px;
+        }
+        .container3>div{
+            height: 60px;
+            width: 80%;
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .profile{
+            width:60px;
+            border-radius: 100%;
+            background-color: grey;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-content: center;
+        }
+        .profile>img{
+            width:55px;
+            border-radius: 100%;
+            border: 3px solid black;
+        }
+        .name{
+            width: 60%;
+            align-content: center;
+            padding-left: 10px;
+        }
+        .follow,a{
+            text-decoration: none;
+            color: blue;align-content: center;
+            padding-left: 10px;
+        }
+        .container3>.suggestion>.suggested{
+            margin-right: 180px;
+            align-content: center;
+            color: grey;
+        }
+        .container3>p{
+            margin-left: 20px;
+            color: grey;
+            font-size: 13px;
+            padding-bottom: 10px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .popup{
+            height:auto;
+            width:17%;
+            background-color: #262626;
+            border-radius: 10px;
+            position: fixed;
+            left:25px;
+            bottom: 120px;
+            font-size: 1rem;
+            display: none;
+        }
+        .popup p{
+            margin-top: 20px;
+            margin-bottom: 30px;
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="container1">
+            <div class="d1">DigiSphere</div>
+            <a href="#"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i>Search</a>
+            <a href="#"><i class="fa-regular fa-compass"></i>Explore</a>
+            <a href="#"><i class="fa-regular fa-circle-play"></i>Reels</a>
+            <a href="#"><i class="fa-brands fa-facebook-messenger"></i>Messages</a>
+            <a href="#"><i class="fa-regular fa-heart"></i>Notifications</a>
+            <a href="#"><i class="fa-solid fa-plus"></i>Create</a>
+            <a href="#"><i class="fa-solid fa-user"></i>Profile</a>
+            <b style="font-size: 1.3rem; z-index: 2; cursor: pointer;" class="logout">Logout</b>
+            <a href="#" class="more"> <i class="fas fa-bars"></i> More</a>
+            <a href="#" class="meta"><i class="fa-solid fa-cubes"></i>Also from Meta</a>
+        </div>
+        <div class="container2">
+            <div class="container2c1">
+                <div ><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+                <div><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+                <div><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+                <div><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+                <div><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+                <div><a href="#"><img src="../photos/user2.jpg" alt=""></a></div>
+            </div>
+            <div class="container2c2">
+                <div class="row">
+                    <img src="../photos/user2.jpg" alt="">
+                    <div>Sarcastic_us </div>
+                    <div class="hour">.12h</div>
+                    <a href="#" class="threedot"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+                </div>
+                <img src="../photos/DKpkutzzotS.jpg" alt="">
+                <div class="icon">
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-regular fa-comment"></i>
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <i class="fa-regular fa-bookmark unsave"></i>
+                </div>
+                <h4>1M likes</h4>
+                <h4>Sarcastic_us Aus vs Sa WTC final 2025 🤜🤛</h4>
+                <div>...more</div>
+                <div>View all 50 comments</div>
+                <div>Add comment</div>
+            </div>
+                <!-- -----------------------------1st post------------------------------>
+            <div class="container2c2">
+                <div class="row">
+                    <img src="../photos/user2.jpg" alt="">
+                    <div>Sarcastic_us </div>
+                    <div class="hour">.12h</div>
+                    <a href="#" class="threedot"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+                </div>
+                <img src="../photos/sarcastic.jpg" alt="">
+                <div class="icon">
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-regular fa-comment"></i>
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <i class="fa-regular fa-bookmark unsave"></i>
+                </div>
+                <h4>1M likes</h4>
+                <p><b>sarcastic_us </b>BRING IT ON ❤️‍🔥</p>
+                <div>...more</div>
+                <div>View all 980 comments</div>
+                <div>Add comment</div>
+            </div>
+            <!-- ---------------------2nd post-------------------- -->
+            <div class="container2c2">
+                <div class="row">
+                    <img src="../photos/RCB.jpg" alt="">
+                    <div>royalchallengers.bengaluru </div>
+                    <div class="hour">.6h</div>
+                    <a href="#" class="threedot"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+                </div>
+                <img src="../photos/KP.jpg" alt="">
+                <div class="icon">
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-regular fa-comment"></i>
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <i class="fa-regular fa-bookmark unsave"></i>
+                </div>
+                <h4>1M likes</h4>
+                <p><b>royalchallengers.bengaluru </b>PLAY. BOLD. ❤️‍🔥</p>
+                <div>...more</div>
+                <div>View all 9,273 comments</div>
+                <div>Add comment</div>
+            </div>
+            <!-- ---------------------3rd post-------------------- -->
+            <div class="container2c2">
+                <div class="row">
+                    <img src="../photos/icc.avif" alt="">
+                    <div>icc </div>
+                    <div class="hour">.12m</div>
+                    <a href="#" class="threedot"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+                </div>
+                <video src="../photos/icc.mp4" controls muted autoplay></video>
+                <div class="icon">
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-regular fa-comment"></i>
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <i class="fa-regular fa-bookmark unsave"></i>
+                </div>
+                <h4>849k likes</h4>
+                <p><b>icc </b>Power and panache from Nicholas Pooran in West Indies maroon 🌴</p>
+                <div>...more</div>
+                <div>View all 850 comments</div>
+                <div>Add comment</div>
+            </div>
+            <!-- ---------------------4th post-------------------- -->
+        </div>
+        <div class="container3">
+            <div>
+                <div class="profile"><img src="../photos/user2.jpg" alt=""></div>
+                <div class="name">
+                    <div class="username">itz_deepak_04</div>
+                    <div class="fname" style="color: grey;">Deepak Nahak</div>
+                </div>
+                <div class="follow">
+                    <a href="#">Switch</a>
+                </div>
+            </div>
+            <div class="suggestion">
+                <div class="suggested">Suggested for you</div>
+                <div style="align-content: center;">See All</div>
+            </div>
+            <div>
+                <div class="profile"><img src="../photos/user2.jpg" alt=""></div>
+                <div class="name">
+                    <div>itz__zorv____06</div>
+                    <div style="color: grey;">followed by itz_deepak_04</div>
+                </div>
+                <div class="follow">
+                    <a href="#">Follow</a>
+                </div>
+            </div>
+            <div>
+                <div class="profile"><img src="../photos/user2.jpg" alt=""></div>
+                <div class="name">
+                    <div>gyanendra_.06</div>
+                    <div style="color: grey;">followed by itz_deepak_04</div>
+                </div>
+                <div class="follow">
+                    <a href="#">Follow</a>
+                </div>
+            </div>
+            <div>
+                <div class="profile"><img src="../photos/user2.jpg" alt=""></div>
+                <div class="name">
+                    <div>__srabani__328</div>
+                    <div style="color: grey;">followed by itz_deepak_04</div>
+                </div>
+                <div class="follow">
+                    <a href="#">Follow</a>
+                </div>
+            </div>
+            <p>Home. Help. Press. API. Jobs. Privacy. Terms.</p>
+            <p>Locations. Language. Meta Verified.</p>
+            <p class="end">© 2025 INSTAGRAM FROM META</p>
+        </div>
+    </div>
+
+    <script>
+        let username=document.querySelector(".username");
+        let fname=document.querySelector(".fname");
+        let signupStore=JSON.parse(localStorage.getItem("InstaSignup"));
+        let signupStore2=JSON.parse(localStorage.getItem("storage"));
+        let more=document.querySelector(".more");
+        let logout=document.querySelector(".logout")
+        let loginStore=localStorage.getItem("login")
+        let loginStore2=localStorage.getItem("logData")
+        let val=signupStore.find(ele=>ele.emob == loginStore || ele.username == loginStore);
+        let val2=signupStore2.find(ele=>ele.email == loginStore2);
+        if(val)
+        {
+        username.innerText=val.username;
+         fname.innerText=val.name;
+        }
+        else
+        {
+            username.innerText="Unknown user";
+         fname.innerText=`${val2.fname} ${val2.lname}`;
+        }
+
+         logout.addEventListener("click",()=>{
+            if(val)
+            {
+                localStorage.removeItem("login")
+            }
+            else
+            {
+                localStorage.removeItem("logData")
+            }
+            window.location.href="./login.html";
+         })
+    </script>
+    
+</body>
+</html>
